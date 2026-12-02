@@ -1,70 +1,76 @@
-# Getting Started with Create React App
+# FIFA Player Cards
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple FIFA player card gallery built with Create React App and React Bootstrap.
 
-## Available Scripts
+The app maps through a local array of players and displays each one in a
+React Bootstrap card, with a responsive layout for desktop and mobile.
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- Six players stored in `src/players.js`
+- Reusable `Player` card component with default props and inline styles
+- `PlayersList` component that maps over the player data and spreads each player
+  into the card as props
+- Responsive Bootstrap grid
+- Local mock player photos and a placeholder image fallback
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Project structure
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```text
+src/
+├── App.js             # Root component
+├── PlayersList.js     # Renders all player cards
+├── Player.js          # Single player card
+├── players.js         # Player data
+└── assets/
+    └── player-placeholder.svg
 
-### `npm test`
+public/
+└── images/            # Local mock player photos
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting started
 
-### `npm run build`
+Install the dependencies:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Start the development server:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm start
+```
 
-### `npm run eject`
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Tests and production build
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm test
+npm run build
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Player images
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+The photos in `public/images` are real-world mock images downloaded from
+Wikimedia Commons:
 
-## Learn More
+| File | Source |
+| --- | --- |
+| `lionel-messi.jpg` | [Leo Messi, Argentina v Egypt (2026)](https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg) |
+| `kylian-mbappe.jpg` | [Kylian Mbappé, France v Senegal (2026)](https://commons.wikimedia.org/wiki/File:Kylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg) |
+| `erling-haaland.jpg` | [Erling Haaland, France v Norway (2026)](https://commons.wikimedia.org/wiki/File:Erling_Haaland_France_v_Norway_26_June_26-008.jpg) |
+| `aitana-bonmati.jpg` | [Aitana Bonmatí at the 25th Laureus Awards](https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_240422_214032.jpg) |
+| `lamine-yamal.jpg` | [Lamine Yamal, France v Spain (2026)](https://commons.wikimedia.org/wiki/File:Lamine_Yamal_France_v_Spain_7.24.26-142.jpg) |
+| `son-heung-min.jpg` | [Son Heung-min at the BFA 2023](https://commons.wikimedia.org/wiki/File:BFA_2023_-2_Heung-Min_Son_(cropped).jpg) |
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The images are used for demonstration purposes. See each linked file page for
+its license and attribution requirements.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Notes
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Default props are written as destructuring defaults because React 19 no longer
+  supports `defaultProps` on function components.
+- If an image cannot be loaded, the card falls back to the local placeholder.
